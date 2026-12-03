@@ -1,5 +1,3 @@
-# 3308-TEAM-2-SPRING-2026-PROJECT
-
 # Cawler ID
 
 **Team #:** 2  
@@ -9,12 +7,12 @@
 
 ## Team Members
 
-| Name | GitHub Username | Email |
-|------|----------------|-------|
-| Peyton Cunningham | peytoncunningham720 | peytoncunningham720@gmail.com |
-| Bri Martinez | bmartinez-web | briannarosemartinez@gmail.com |
-| Stephen Enriquez | latencies | sten8791@colorado.edu |
-| Jake Mooradian | JBMooradian | jbmooradian@gmail.com |
+| Name | GitHub |
+|------|--------|
+| Peyton Cunningham | [@PeytonCunningham720](https://github.com/PeytonCunningham720) |
+| Bri Martinez | [@bmartinez-web](https://github.com/bmartinez-web) |
+| Stephen Enriquez | [@latencies](https://github.com/latencies) |
+| Jake Mooradian | [@JBMooradian](https://github.com/JBMooradian) |
 
 ---
 
