@@ -28,6 +28,60 @@ Web application that acts as an ornithology tool, identifying the birds around y
 
 ---
 
+## How to Use
+
+### What it does
+Upload a recording of a bird call and Cawler ID tells you which bird it most likely is. It shows the top matches with confidence scores, a spectrogram (a picture of the sound), and a profile page for each bird. Your past identifications are saved to your personal library.
+
+**Birds it can identify right now:** American Robin, Common Loon, Mourning Dove, Pine Warbler, and Sandhill Crane.
+
+### 1. Install the requirements
+You'll need:
+- **Python 3.11+**
+- **PostgreSQL**: [download here](https://www.postgresql.org/download/)
+- **ffmpeg**, which lets the app read `.mp3` files:
+  - Mac: `brew install ffmpeg`
+  - Windows: `choco install ffmpeg`
+  - Linux: `sudo apt install ffmpeg`
+
+### 2. Download and set up the project
+```bash
+git clone https://github.com/PeytonCunningham720/cawler-id.git
+cd cawler-id
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+### 3. Create the database
+This creates the tables and loads the bird profiles:
+```bash
+createdb cawlerid
+psql -d cawlerid -f database/schema.sql
+```
+
+### 4. Start the app
+Set your PostgreSQL password, then start the app from the `ui` folder:
+```bash
+export DB_PASSWORD="your_postgres_password"   # Windows: set DB_PASSWORD=your_postgres_password
+cd ui
+python app.py
+```
+Open **http://127.0.0.1:5000** in your browser.
+
+> If your database uses a different user, host, port or name, also set `DB_USER`, `DB_HOST`, `DB_PORT` or `DB_NAME`. The defaults are `postgres`, `localhost`, `5432` and `cawlerid`.
+
+### 5. Identify a bird
+1. **Create an account** on the Register page, then log in.
+2. Go to **Upload** and choose an audio file of a bird call (`.mp3` or `.wav`).
+3. Click submit. The results page shows the **most likely birds with confidence scores** and the recording's **spectrogram**.
+4. Click a bird's name to see its **profile**: scientific name, description and photo.
+5. Open **Library** to see every bird you've identified.
+
+**Tips for best results:** use a short, clear clip with one bird calling and little background noise (wind, traffic, voices).
+
+---
+
 ## Motivation
 
 Driven by the challenge of integrating complex signal processing with full-stack engineering, our team is using Cawler ID as a technical proving ground for modern software collaboration. While similar tools exist, our focus is mastering the synchronization of a Python-based machine learning pipeline with a high-performance React frontend. Ultimately, we aim to refine our collective skills in Scrum methodology, database architecture, and machine learning development.
